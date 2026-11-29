@@ -37,7 +37,7 @@
       <p class="eyebrow">Case study &middot; Payments reconciliation</p>
       <h1 id="case-title">Merchant Payments Reconciliation</h1>
       <p class="case-deck">Which processor payouts had reached the bank at each reporting cutoff, and which differences still needed investigation?</p>
-      <div class="case-meta"><span>MySQL &middot; Python / Jupyter &middot; dbt &middot; Power BI</span></div>
+      <div class="case-meta"><span>MySQL &middot; Python / Jupyter &middot; dbt &middot; Power BI &middot; Tableau</span></div>
       <div class="actions">
         <a class="button" href="merchant-payments-reconciliation-report.pdf" target="_blank" rel="noopener">View report PDF <span aria-hidden="true">&#8599;</span></a>
         <a class="text-link" href="https://github.com/Alex-Karam/merchant-payments-reconciliation" target="_blank" rel="noopener">View technical repository <span aria-hidden="true">&#8599;</span></a>
@@ -51,6 +51,7 @@
         <li><a href="#findings">Findings</a></li>
         <li><a href="#method">Method and checks</a></li>
         <li><a href="#report">Power BI report</a></li>
+        <li><a href="#tableau">Tableau dashboard</a></li>
         <li><a href="#scope">Scope and attribution</a></li>
       </ul>
     </nav>
@@ -98,6 +99,15 @@
         <a class="text-link" href="https://github.com/Alex-Karam/merchant-payments-reconciliation/blob/main/output/pdf/Merchant%20Payments%20Reconciliation%20-%20Power%20BI%20Report.pdf" target="_blank" rel="noopener">Report PDF on GitHub <span aria-hidden="true">&#8599;</span></a>
       </div>
       <p><a class="text-link" href="merchant-payments-reconciliation-report.pdf" download>Download the report PDF <span aria-hidden="true">&#8595;</span></a></p>
+    </section>
+    <section class="case-section" id="tableau" aria-labelledby="tableau-title">
+      <h2 id="tableau-title">Tableau dashboard</h2>
+      <p>I built the dashboard in Tableau Desktop Public Edition using the validated MySQL results for the same synthetic EUR dataset. A single UTC cutoff selector updates the payout status and exception tables. The tables use separate exports, with one row per payout or open exception at each cutoff.</p>
+      <p>A <code>FIXED</code> calculation gives the total posted to the bank for all linked payouts at the selected cutoff. A regular payout ID filter narrows the payout detail. Both Tableau cutoffs matched the <a href="#findings">SQL results for 30 June and 2 July 2026 UTC</a>.</p>
+      <figure class="report-figure">
+        <figcaption><h3>30 June 2026 UTC &middot; Tableau dashboard for the synthetic EUR reconciliation.</h3><a href="merchant-payments-reconciliation-tableau-2026-06-30.png" target="_blank" rel="noopener">Open full-size image &#8599;</a></figcaption>
+        <img src="merchant-payments-reconciliation-tableau-2026-06-30.png" width="995" height="555" loading="lazy" alt="Tableau dashboard at 30 June 2026 UTC showing &euro;422 processor net, &euro;159 bank posted, &euro;263 awaiting deposit, one of three payouts reconciled, and five open exceptions.">
+      </figure>
     </section>
     <section class="case-section" id="scope" aria-labelledby="scope-title">
       <h2 id="scope-title">Scope and attribution</h2>
