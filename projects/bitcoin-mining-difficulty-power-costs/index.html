@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Historical Bitcoin difficulty forecasts and an interactive report on electricity-only break-even for an Antminer S21.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../favicon.ico?v=20261107" type="image/x-icon">
+  <link rel="icon" href="../../favicon.svg?v=20261107" type="image/svg+xml" sizes="any">
+  <title>Bitcoin Mining Difficulty and the Break-Even Electricity Price | Alexandros Karam</title>
+  <script src="../../theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../styles.css?v=theme-1">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="eb265504-1107-4c2f-91a1-6bbbe092a62d" data-domains="alex-karam.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">AK</span>Alexandros Karam</a>
+      <nav aria-label="Main navigation">
+        <a class="about-nav" href="../../index.html#projects">All projects</a>
+        <a href="#report">Report</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
+      <label class="theme-picker" hidden>
+        <span>Theme</span>
+        <select id="portfolio-theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="wrap case-main" id="main">
+    <section class="case-intro" aria-labelledby="case-title">
+      <a class="breadcrumb" href="../../index.html#projects">&#8592; Back to the portfolio</a>
+      <p class="eyebrow">Case study &middot; Bitcoin mining analytics</p>
+      <h1 id="case-title">Bitcoin Mining Difficulty and the Break-Even Electricity Price</h1>
+      <p class="case-deck">Does recent mining history improve a forecast at the midpoint of a Bitcoin difficulty epoch? What electricity price could an Antminer S21 cover under fixed assumptions?</p>
+      <div class="case-meta"><span>Python / Jupyter &middot; HTML / JavaScript</span></div>
+      <div class="actions">
+        <a class="button" href="https://alex-karam.github.io/bitcoin-mining-difficulty-power-costs/#forecast" target="_blank" rel="noopener">Open interactive report <span aria-hidden="true">&#8599;</span></a>
+        <a class="text-link" href="https://github.com/Alex-Karam/bitcoin-mining-difficulty-power-costs" target="_blank" rel="noopener">View technical repository <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </section>
+    <aside class="disclosure" aria-label="Data provenance">
+      <p><strong>Historical Bitcoin mainnet snapshot.</strong> The test covers 291 resolved midpoint forecasts from 2016 through 30 November 2026 UTC. The partial 2026 sample has 24 forecast origins.</p>
+    </aside>
+    <nav aria-label="Case study sections">
+      <ul class="case-jump">
+        <li><a href="#findings">Forecast results</a></li>
+        <li><a href="#method">Data and evaluation</a></li>
+        <li><a href="#electricity">Electricity scenario</a></li>
+        <li><a href="#report">Interactive report</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+    <section class="case-section" id="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">Forecast results</h2>
+      <p>The rolling history blend scored <strong>2.340 percentage points</strong> of difficulty mean absolute error (MAE) versus <strong>2.369</strong> for the pace benchmark. The gain was <strong>0.029 percentage points (1.23%)</strong>. The two models tied through 2022, and all observed gains came from 2023 onward.</p>
+      <div class="table-scroll" role="region" aria-label="Difficulty forecast comparison" tabindex="0">
+        <table>
+          <caption>Difficulty MAE on the same 291 midpoint forecasts</caption>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Difficulty MAE (pp)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Flat</th><td>5.095</td></tr>
+            <tr><th scope="row">Pace</th><td>2.369</td></tr>
+            <tr><th scope="row">Rolling history blend</th><td><strong>2.340</strong></td></tr>
+            <tr><th scope="row">Expanding history blend</th><td>2.369</td></tr>
+            <tr><th scope="row">50/50 ensemble</th><td>2.349</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The average improvement was small. When block pace changed after the midpoint, the forecast could miss by much more. On 3 July 2021, difficulty fell <strong>27.94%</strong> after the rolling model forecast a <strong>17.37%</strong> drop. The remaining intervals averaged 15.66 minutes per block versus 12.11 minutes projected.</p>
+    </section>
+    <section class="case-section" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Data and evaluation</h2>
+      <p>I replayed Bitcoin&rsquo;s mainnet retarget calculation in Python and matched 435 of 435 recorded targets. The pace benchmark extends the block pace observed by the epoch midpoint. The rolling model blends the midpoint hash-rate estimate with recent completed epochs.</p>
+      <p>Model fitting, selection and refitting used outcomes already available at each cutoff. The expanding fit and the 50/50 ensemble were exploratory comparisons on the same test history. The rolling model&rsquo;s nominal 80% interval covered <strong>89.7%</strong> of outcomes, with a median width of <strong>9.03 percentage points</strong>.</p>
+    </section>
+    <section class="case-section" id="electricity" aria-labelledby="electricity-title">
+      <h2 id="electricity-title">Electricity break-even scenario</h2>
+      <p>At the 20 November 2026 forecast origin, the nominal 200 TH/s, 3.5 kW Antminer S21 had an electricity-only threshold of <strong>&euro;62.87/MWh</strong>, with a nominal 80% band of <strong>&euro;60.89&ndash;&euro;64.87/MWh</strong>. At <strong>&euro;65/MWh</strong>, the point forecast implied <strong>&minus;&euro;0.18/day</strong> after power and before hardware, hosting and overhead.</p>
+      <p>The scenario fixes BTC at &euro;60,000, fees at 0.10 BTC/block, the pool fee at 2% and uptime at 100%. The band reflects difficulty uncertainty under those assumptions.</p>
+    </section>
+    <section class="case-section" id="report" aria-labelledby="report-title">
+      <div class="report-head">
+        <div>
+          <h2 id="report-title">Two-page interactive report</h2>
+          <p>Choose a test year in Forecast performance or a forecast origin in Electricity break-even.</p>
+        </div>
+        <a class="text-link" href="https://alex-karam.github.io/bitcoin-mining-difficulty-power-costs/report/sources.html" target="_blank" rel="noopener">Sources and methodology <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <figure class="report-figure">
+        <figcaption><h3>Forecast performance</h3><a href="https://alex-karam.github.io/bitcoin-mining-difficulty-power-costs/#forecast" target="_blank" rel="noopener">Open Forecast performance <span aria-hidden="true">&#8599;</span></a></figcaption>
+        <img src="https://alex-karam.github.io/bitcoin-mining-difficulty-power-costs/report/forecast-performance.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Forecast performance tab showing the 291 test epochs, model error and interval coverage, the annual MAE chart and the July 2021 example.">
+      </figure>
+      <figure class="report-figure">
+        <figcaption><h3>Electricity break-even</h3><a href="https://alex-karam.github.io/bitcoin-mining-difficulty-power-costs/#electricity" target="_blank" rel="noopener">Open Electricity break-even <span aria-hidden="true">&#8599;</span></a></figcaption>
+        <img src="https://alex-karam.github.io/bitcoin-mining-difficulty-power-costs/report/electricity-break-even.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Electricity break-even tab with the forecast threshold, uncertainty band, daily margin by tariff and fixed scenario assumptions.">
+      </figure>
+    </section>
+    <section class="case-section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Reproduction and attribution</h2>
+      <p>A clean-kernel rerun checked 871 batches against the original cache with zero new batch downloads and verified all 1,455 forecast rows. An empty-cache rebuild is an open verification step.</p>
+      <p><a href="https://github.com/Alex-Karam/bitcoin-mining-difficulty-power-costs">Release files and reproduction notes</a> &middot; <a href="https://alex-karam.github.io/bitcoin-mining-difficulty-power-costs/report/sources.html">Data sources and methods</a> &middot; <a href="https://support.bitmain.com/hc/en-us/articles/23794895251609-S21-Specification">Bitmain S21 specifications</a></p>
+      <p>I ran the notebook and reviewed its outputs. I used Codex for help with code, validation checks and report preparation.</p>
+      <div class="case-bottom"><a class="text-link" href="../../index.html#projects">Back to all projects</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer"><span>Alexandros Karam · Data analytics portfolio</span><a href="https://www.linkedin.com/in/alexandros-karam-09565b25/">Connect on LinkedIn</a></div></footer>
+</body>
+</html>
