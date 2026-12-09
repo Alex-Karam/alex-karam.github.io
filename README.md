@@ -2,8 +2,8 @@
 
 Source for the [portfolio website](https://alex-karam.github.io/).
 
-The homepage presents twelve completed analytics projects with case studies,
-eleven Power BI reports and one interactive HTML report.
+The homepage presents thirteen completed analytics projects with case studies,
+twelve PDF reports and one interactive HTML report.
 
 - [Customer Activation and Feature Adoption](https://alex-karam.github.io/projects/customer-activation/index.html)
   uses course student observations under a fictional financial-services interpretation.
@@ -37,6 +37,9 @@ eleven Power BI reports and one interactive HTML report.
 
 - [Bitcoin Mining Difficulty and the Break-Even Electricity Price](https://alex-karam.github.io/projects/bitcoin-mining-difficulty-power-costs/index.html)
   evaluates midpoint difficulty forecasts and the electricity-only threshold for an Antminer S21.
+
+- [Renewable Generation and Capture Prices](https://alex-karam.github.io/projects/renewable-generation-capture-prices/index.html)
+  compares wind and solar generation in three countries and Austrian day-ahead capture prices.
 
 ## Files
 
@@ -90,6 +93,10 @@ eleven Power BI reports and one interactive HTML report.
 - `projects/early-mortgage-payoff-fha/early-mortgage-payoff-fha-report.pdf` contains the reviewed two-page Power BI report.
 
 - `projects/bitcoin-mining-difficulty-power-costs/index.html` covers forecast evaluation and the electricity scenario, and links to the [interactive report](https://alex-karam.github.io/bitcoin-mining-difficulty-power-costs/#forecast).
+
+- `projects/renewable-generation-capture-prices/index.html` covers generation and Austrian day-ahead capture prices.
+- `projects/renewable-generation-capture-prices/renewable-generation-capture-prices-report.pdf` is the two-page static report, with Generation first and Austria market second.
+- `projects/renewable-generation-capture-prices/01-generation.png` and `projects/renewable-generation-capture-prices/02-austria-market.png` are the report page previews.
 
 ## GitHub Pages setup
 
