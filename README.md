@@ -2,8 +2,8 @@
 
 Source for the [portfolio website](https://alex-karam.github.io/).
 
-The homepage presents thirteen completed analytics projects with case studies,
-twelve PDF reports and one interactive HTML report.
+The homepage presents fourteen analytics projects with case studies,
+thirteen PDFs, including the NYC 311 report preview, and one interactive HTML report.
 
 - [Customer Activation and Feature Adoption](https://alex-karam.github.io/projects/customer-activation/index.html)
   uses course student observations under a fictional financial-services interpretation.
@@ -40,6 +40,9 @@ twelve PDF reports and one interactive HTML report.
 
 - [Renewable Generation and Capture Prices](https://alex-karam.github.io/projects/renewable-generation-capture-prices/index.html)
   compares wind and solar generation in three countries and Austrian day-ahead capture prices.
+
+- [NYC 311 Demand Forecasting and Surge Planning](https://alex-karam.github.io/projects/nyc311-demand-forecasting-surge-planning/index.html)
+  tests next-day staffing using archived temperature forecasts and includes a six-page report preview.
 
 ## Files
 
@@ -97,6 +100,9 @@ twelve PDF reports and one interactive HTML report.
 - `projects/renewable-generation-capture-prices/index.html` covers generation and Austrian day-ahead capture prices.
 - `projects/renewable-generation-capture-prices/renewable-generation-capture-prices-report.pdf` is the two-page static report, with Generation first and Austria market second.
 - `projects/renewable-generation-capture-prices/01-generation.png` and `projects/renewable-generation-capture-prices/02-austria-market.png` are the report page previews.
+
+- `projects/nyc311-demand-forecasting-surge-planning/index.html` covers forecast accuracy, alerts, staffing buffers and the hypothetical rollout.
+- `projects/nyc311-demand-forecasting-surge-planning/report-preview.pdf` is the six-page report preview.
 
 ## GitHub Pages setup
 

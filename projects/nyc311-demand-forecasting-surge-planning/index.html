@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Next-day staffing, archived weather forecasts and surge planning using NYC 311 demand.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../favicon.ico?v=20261107" type="image/x-icon">
+  <link rel="icon" href="../../favicon.svg?v=20261107" type="image/svg+xml" sizes="any">
+  <title>NYC 311 Demand Forecasting and Surge Planning | Alexandros Karam</title>
+  <script src="../../theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../styles.css?v=theme-1">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="eb265504-1107-4c2f-91a1-6bbbe092a62d" data-domains="alex-karam.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">AK</span>Alexandros Karam</a>
+      <nav aria-label="Main navigation">
+        <a class="about-nav" href="../../index.html#projects">All projects</a>
+        <a href="#report">Report</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
+      <label class="theme-picker" hidden>
+        <span>Theme</span>
+        <select id="portfolio-theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="wrap case-main" id="main">
+    <section class="case-intro">
+      <a class="breadcrumb" href="../../index.html#projects">Back to the portfolio</a>
+      <p class="eyebrow">Case study &middot; Demand forecasting</p>
+      <h1>NYC 311 Demand Forecasting and Surge Planning</h1>
+      <p class="case-deck">Adding archived temperature forecasts reduced mean absolute error by about 39%, from 644.3 to 390.0 requests per day across 151 held-out dates. I tested whether a planner could use that forecast by 3 p.m. New York time to arrange next-day cover.</p>
+      <div class="case-meta"><span>MySQL &middot; Python &middot; Excel</span></div>
+      <div class="actions"><a class="button" href="report-preview.pdf">View six-page report preview</a> <a class="text-link" href="https://github.com/Alex-Karam/nyc311-demand-forecasting-surge-planning">Technical repository</a></div>
+    </section>
+    <section class="case-section"><h2>Advance warning on held-out dates</h2><p>The weather-enabled Poisson model warned the previous afternoon for all five observed surge starts. It produced 14 false-alert days at the primary 1.25× threshold and six at the stricter 1.50× threshold. Both alert thresholds also require 100 extra requests above the weekday reference. Five episodes give limited evidence about future reliability.</p><p>The observed surge label requires at least twice the mean of the prior four matching weekdays and at least 100 extra requests. The weather model underpredicted by about 205 requests a day on average, with MAE of 1,007 at episode starts.</p></section>
+    <section class="case-section"><h2>Staffing on 24 January 2026</h2><p>The 3 p.m. forecast for 24 January 2026 was 3,947 requests, above the stricter alert trigger of 2,691. Actual demand was 5,614. Under illustrative staffing assumptions, a full temporary roster could cover 4,200 requests, leaving 1,414 above capacity. The alert gave the planner time to arrange cover and escalate the remaining gap.</p></section>
+    <section class="case-section"><h2>Data and method</h2><p>I reconciled 1,719,609 NYC 311 heat and hot-water requests in MySQL across 2,525 calendar dates, preserving five missing demand counts. In Python I compared Poisson models with and without archived NOAA GFS temperature forecasts. Demand inputs used completed counts through two days before the target. Model and alert selection used July 2024 to June 2025. The held-out winter ran from November 2025 through March 2026.</p>
+      <figure class="report-figure"><figcaption><h3>January 2025 model-selection example</h3></figcaption><img src="january_2025_forecasts_with_and_without_weather.png" loading="lazy" alt="January 2025 model-selection example showing actual NYC 311 demand, forecasts with and without archived temperature, and markers for flagged surge days."></figure>
+      </section>
+    <section class="case-section" id="staffing-buffers"><h2>Staffing buffers</h2><p>Both staffing buffers use the same gradient boosting point forecast. Across the 151 held-out days, the fixed buffer covered 74.8% of days and the GARCH buffer covered 82.1%. GARCH called for capacity for about 305 more requests per day on average. Both fell short of the 90% coverage target. On 24 January, actual demand of 5,614 exceeded both upper forecasts, 3,945 with the fixed buffer and 4,679 with GARCH.</p>
+      <figure class="report-figure"><figcaption><h3>Staffing buffers, 17 to 31 January 2026</h3><a href="report-preview.pdf#page=4">Report preview, page 4</a></figcaption><img src="staffing-buffers.png" loading="lazy" alt="Staffing buffers from 17 to 31 January 2026. Actual demand and the gradient boosting forecast are shown alongside the fixed and GARCH upper forecasts. On 24 January, actual demand of 5,614 exceeded the fixed upper forecast of 3,945 and the GARCH upper forecast of 4,679."></figure>
+    </section>
+    <section class="case-section"><h2>Hypothetical payments rollout</h2><p>In the high-contact scenario for a hypothetical payments launch to 100,000 customers, the faster rollout generates 3,250 contacts on Day 1, 350 above the 2,900-contact capacity with temporary cover before adding backlog. The phased rollout peaks at 2,700. The example shows how a planner could pace cohorts and review actual demand and backlog before the next release.</p></section>
+    <section class="case-section" id="report"><h2>Six-page report preview</h2><p>The six-page report preview shows the planned Power BI layout. Page 3 shows the full held-out timeline and ranks the seven forecasts by mean absolute error. Page 4 compares the staffing buffers. Page 6 shows the hypothetical rollout. The native Power BI report and its PDF export are pending.</p>
+      <p><a href="report-preview.pdf">Open the report preview</a></p>
+      <p>Data from <a href="https://data.cityofnewyork.us/d/erm2-nwe9">NYC Open Data</a> and <a href="https://registry.opendata.aws/noaa-gfs-bdp-pds/">NOAA GFS</a>.</p>
+    </section>
+  </main>
+  <footer><div class="wrap footer"><span>Alexandros Karam · Data analytics portfolio</span><a href="https://www.linkedin.com/in/alexandros-karam-09565b25/">Connect on LinkedIn</a></div></footer>
+</body>
+</html>
